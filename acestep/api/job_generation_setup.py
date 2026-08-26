@@ -188,6 +188,14 @@ def build_generation_setup(
         repaint_strength=getattr(req, "repaint_strength", 0.5),
         audio_cover_strength=req.audio_cover_strength,
         cover_noise_strength=req.cover_noise_strength,
+        retake_seed=getattr(req, "retake_seed", None),
+        retake_variance=getattr(req, "retake_variance", 0.0),
+        flow_edit_morph=getattr(req, "flow_edit_morph", False),
+        flow_edit_source_caption=getattr(req, "flow_edit_source_caption", ""),
+        flow_edit_source_lyrics=getattr(req, "flow_edit_source_lyrics", ""),
+        flow_edit_n_min=getattr(req, "flow_edit_n_min", 0.0),
+        flow_edit_n_max=getattr(req, "flow_edit_n_max", 1.0),
+        flow_edit_n_avg=getattr(req, "flow_edit_n_avg", 1),
         thinking=thinking,
         lm_temperature=req.lm_temperature,
         lm_cfg_scale=req.lm_cfg_scale,
@@ -208,6 +216,8 @@ def build_generation_setup(
         seeds=_resolve_generation_seeds(req),
         audio_format=req.audio_format,
         constrained_decoding_debug=req.constrained_decoding_debug,
+        mp3_bitrate=getattr(req, "mp3_bitrate", "128k"),
+        mp3_sample_rate=getattr(req, "mp3_sample_rate", 48000),
     )
 
     return GenerationSetup(params=params, config=config)

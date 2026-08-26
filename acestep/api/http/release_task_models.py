@@ -81,6 +81,44 @@ class GenerateMusicRequest(BaseModel):
         le=1.0,
         description="Balanced-mode repaint intensity: 0.0=conservative (max source preservation), 1.0=aggressive (pure diffusion). Only used in balanced mode.",
     )
+    # --- Lightino fork additions: these fields already exist on
+    # GenerationParams (see acestep/inference.py) and are fully implemented
+    # by the generation pipeline - they just weren't exposed on the
+    # /release_task HTTP request model upstream yet. See
+    # job_generation_setup.py for where they get threaded through.
+    retake_seed: Optional[Union[str, int]] = Field(
+        default=None,
+        description="Seed of a prior take to generate a nearby variant of (only consumed when retake_variance>0).",
+    )
+    retake_variance: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=1.0,
+        description="Variance-preserving noise mixing strength for retake variation. 0=no-op (exact repeat of retake_seed).",
+    )
+    flow_edit_morph: bool = Field(
+        default=False,
+        description="Flow-edit overlay for cover/cover-nofsq tasks: paints the source audio toward caption/lyrics instead of a full regeneration.",
+    )
+    flow_edit_source_caption: str = Field(
+        default="",
+        description="Flow-edit only: caption describing the *original* source audio (what V_src is conditioned on).",
+    )
+    flow_edit_source_lyrics: str = Field(
+        default="",
+        description="Flow-edit only: lyrics describing the *original* source audio.",
+    )
+    flow_edit_n_min: float = Field(default=0.0, ge=0.0, le=1.0, description="Flow-edit integration range start.")
+    flow_edit_n_max: float = Field(default=1.0, ge=0.0, le=1.0, description="Flow-edit integration range end.")
+    flow_edit_n_avg: int = Field(default=1, ge=1, description="Flow-edit: number of averaging passes.")
+    mp3_bitrate: str = Field(
+        default="128k",
+        description="MP3 output bitrate when audio_format='mp3' (e.g. '128k', '192k', '256k', '320k').",
+    )
+    mp3_sample_rate: int = Field(
+        default=48000,
+        description="MP3 output sample rate when audio_format='mp3' (e.g. 44100, 48000).",
+    )
     analysis_only: bool = False
     full_analysis_only: bool = False
     extract_codes_only: bool = False

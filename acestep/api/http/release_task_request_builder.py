@@ -99,6 +99,16 @@ def build_generate_music_request(
         allow_lm_batch=parser.bool("allow_lm_batch", True),
         track_name=parser.str("track_name"),
         track_classes=track_classes,
+        retake_seed=parser.get("retake_seed"),
+        retake_variance=parser.float("retake_variance", 0.0),
+        flow_edit_morph=parser.bool("flow_edit_morph"),
+        flow_edit_source_caption=parser.str("flow_edit_source_caption"),
+        flow_edit_source_lyrics=parser.str("flow_edit_source_lyrics"),
+        flow_edit_n_min=parser.float("flow_edit_n_min", 0.0),
+        flow_edit_n_max=parser.float("flow_edit_n_max", 1.0),
+        flow_edit_n_avg=parser.int("flow_edit_n_avg", 1),
+        mp3_bitrate=parser.str("mp3_bitrate", "128k"),
+        mp3_sample_rate=parser.int("mp3_sample_rate", 48000),
     )
     payload.update(overrides)
     return request_model_cls(**payload)
